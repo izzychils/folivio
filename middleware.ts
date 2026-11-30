@@ -7,11 +7,13 @@ export function middleware(request: NextRequest) {
   // Block access to auth, dashboard, studio and print pages - return 404
   const blockedPaths = ["/auth", "/dashboard", "/studio", "/print", "/p"];
   
-  if (blockedPaths.some((path) => pathname.startsWith(path))) {
-    // Return a proper 404 response
-    const url = request.nextUrl.clone();
-    url.pathname = "/404";
-    return NextResponse.rewrite(url, { status: 404 });
+  for (const path of blockedPaths) {
+    if (pathname === path || pathname.startsWith(`${path}/`)) {
+      // Redirect to not-found page
+      const url = request.nextUrl.clone();
+      url.pathname = "/not-found";
+      return NextResponse.rewrite(url);
+    }
   }
 
   return NextResponse.next();
@@ -26,6 +28,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*|).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|.*\\..*|not-found).*)",
   ],
 };
