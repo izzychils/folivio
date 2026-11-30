@@ -73,11 +73,8 @@ export default function LandingPage() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <Link href="/auth/sign-up" className={buttonClass("primary", "lg")}>
-                Build your first CV <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link href="/auth/sign-in" className={buttonClass("secondary", "lg")}>
-                Explore a sample career
+              <Link href="/request-demo" className={buttonClass("primary", "lg")}>
+                Request Demo <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 

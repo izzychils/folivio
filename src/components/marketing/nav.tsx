@@ -54,20 +54,9 @@ export function MarketingNav() {
         </nav>
 
         <div className="hidden items-center gap-2 sm:flex">
-          {user ? (
-            <Link href="/dashboard" className={buttonClass("primary", "sm")}>
-              Open workspace <ArrowRight className="h-3 w-3" />
-            </Link>
-          ) : (
-            <>
-              <Link href="/auth/sign-in" className={buttonClass("ghost", "sm")}>
-                Sign in
-              </Link>
-              <Link href="/auth/sign-up" className={buttonClass("primary", "sm")}>
-                Start free <ArrowRight className="h-3 w-3" />
-              </Link>
-            </>
-          )}
+          <Link href="/request-demo" className={buttonClass("primary", "sm")}>
+            Request Demo <ArrowRight className="h-3 w-3" />
+          </Link>
         </div>
 
         <button
@@ -95,12 +84,9 @@ export function MarketingNav() {
               </a>
             ))}
           </div>
-          <div className="mt-3 flex gap-2">
-            <Link href="/auth/sign-in" className={buttonClass("secondary", "md", "flex-1")}>
-              Sign in
-            </Link>
-            <Link href="/auth/sign-up" className={buttonClass("primary", "md", "flex-1")}>
-              Start free
+          <div className="mt-3">
+            <Link href="/request-demo" className={buttonClass("primary", "md", "w-full")}>
+              Request Demo
             </Link>
           </div>
         </div>
